@@ -1,0 +1,47 @@
+@extends('layouts.app')
+
+@section('icerik')
+    <h1>Yeni Öğrenci Ekle</h1>
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $hata)
+                    <li>{{ $hata }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('ogrenciler.store') }}" method="POST">
+        @csrf
+
+        <div class="mb-3">
+            <label class="form-label">Öğrenci No</label>
+            <input type="text" name="ogrenci_no" value="{{ old('ogrenci_no') }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ad</label>
+            <input type="text" name="ad" value="{{ old('ad') }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Soyad</label>
+            <input type="text" name="soyad" value="{{ old('soyad') }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Bölüm</label>
+            <input type="text" name="bolum" value="{{ old('bolum') }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">E-posta</label>
+            <input type="email" name="email" value="{{ old('email') }}" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">Kaydet</button>
+        <a href="{{ route('ogrenciler.index') }}" class="btn btn-secondary">Vazgeç</a>
+    </form>
+@endsection
